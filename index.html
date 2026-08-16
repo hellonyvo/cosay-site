@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="cosay feedback" />
+  <title>cosay</title>
+
+  <style>
+    :root {
+      --bg: #f1ebe4;
+      --panel: #f7f2ec;
+      --text: #5b493d;
+      --muted: #79695e;
+      --border: #c9bbb0;
+      --button: #6a5142;
+      --button-hover: #574236;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 24px;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(255,255,255,.48), transparent 28%),
+        linear-gradient(135deg, #f4eee7 0%, #eee4da 100%);
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .logo-wrap {
+      width: 230px;
+      height: 230px;
+      margin: 0 auto 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-wrap img {
+      width: 80%;
+      height: auto;
+      display: block;
+    }
+
+    h1, h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: .01em;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .batch-note {
+      margin: 26px auto 0;
+      max-width: 610px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .signoff {
+      margin-top: 24px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+    }
+
+    .form-section {
+      background: var(--panel);
+      padding: 78px 24px 86px;
+    }
+
+    .form-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .form-heading {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .form-heading h2 {
+      font-size: clamp(34px, 4vw, 46px);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .form-heading p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    form {
+      display: grid;
+      gap: 26px;
+    }
+
+    .field label,
+    .group-label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.25);
+      padding: 15px 16px;
+      color: var(--text);
+      font: inherit;
+      border-radius: 0;
+      outline: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--button);
+      background: rgba(255,255,255,.48);
+    }
+
+    textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .rating {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .rating input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rating label {
+      margin: 0;
+      cursor: pointer;
+      font-size: 34px;
+      line-height: 1;
+      color: #b9aaa0;
+      transition: color .15s ease, transform .15s ease;
+    }
+
+    .rating label:hover,
+    .rating label:hover ~ label,
+    .rating input:checked ~ label {
+      color: var(--button);
+    }
+
+    .rating label:hover {
+      transform: translateY(-1px);
+    }
+
+    .optional {
+      color: #97877c;
+      font-size: 13px;
+      margin-left: 4px;
+    }
+
+    .submit-wrap {
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    button {
+      min-width: 300px;
+      max-width: 100%;
+      border: 0;
+      background: var(--button);
+      color: #fff;
+      padding: 17px 28px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    button:hover {
+      background: var(--button-hover);
+      transform: translateY(-1px);
+    }
+
+    .closing {
+      text-align: center;
+      padding: 58px 24px 64px;
+      background: var(--panel);
+      border-top: 1px solid rgba(91,73,61,.10);
+    }
+
+    .closing .thanks {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      margin-bottom: 16px;
+    }
+
+    .closing a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(91,73,61,.35);
+    }
+
+    .closing a:hover {
+      border-color: var(--text);
+    }
+
+    footer {
+      padding: 18px 24px 28px;
+      text-align: center;
+      background: var(--panel);
+      color: #99897e;
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        min-height: auto;
+        padding: 48px 20px 58px;
+      }
+
+      .logo-wrap {
+        width: 190px;
+        height: 190px;
+        margin-bottom: 28px;
+      }
+
+      .intro {
+        font-size: 16px;
+      }
+
+      .batch-note {
+        font-size: 20px;
+      }
+
+      .form-section {
+        padding: 58px 20px 66px;
+      }
+
+      .form-heading {
+        margin-bottom: 36px;
+      }
+
+      button {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .rating label {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="logo-wrap">
+        <img src="cosay-logo.png" alt="cosay" />
+      </div>
+
+      <h1>Hi, I’m so glad you found cosay.</h1>
+
+      <p class="intro">
+        Thanks for picking up a set! cosay is just getting started, and I’d genuinely love to know how yours is working out.
+        How it fits, what you love, what you’d change, or anything else you want to share.
+      </p>
+
+      <p class="batch-note">
+        Your feedback will help me make the next batch even better.
+      </p>
+
+      <div class="signoff">Ny</div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="form-wrap">
+
+      <div class="form-heading">
+        <h2>How’s your set?</h2>
+        <p>
+          Tell me anything. The good, the not-so-good, fit notes, things you wish were different. I want to hear it.
+        </p>
+      </div>
+
+      <form action="https://formspree.io/f/xaewdbpr" method="POST">
+
+        <div>
+          <span class="group-label">How are you liking your cosay set?</span>
+          <div class="rating" aria-label="Rate your cosay set from 1 to 5 stars">
+            <input type="radio" id="star5" name="rating" value="5" />
+            <label for="star5" aria-label="5 stars">★</label>
+
+            <input type="radio" id="star4" name="rating" value="4" />
+            <label for="star4" aria-label="4 stars">★</label>
+
+            <input type="radio" id="star3" name="rating" value="3" />
+            <label for="star3" aria-label="3 stars">★</label>
+
+            <input type="radio" id="star2" name="rating" value="2" />
+            <label for="star2" aria-label="2 stars">★</label>
+
+            <input type="radio" id="star1" name="rating" value="1" />
+            <label for="star1" aria-label="1 star">★</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="love">What do you love about it?</label>
+          <textarea
+            id="love"
+            name="what_they_love"
+            placeholder="Fit, fabric, color, how you’re wearing it..."
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="change">Anything you’d change?</label>
+          <textarea
+            id="change"
+            name="what_they_would_change"
+            placeholder="I really want to know."
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="anything-else">Anything else?</label>
+          <textarea
+            id="anything-else"
+            name="anything_else"
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="name">
+            Name <span class="optional">(optional)</span>
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="field">
+          <label for="email">
+            Email <span class="optional">(optional, only if you’d like me to get back to you)</span>
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+          />
+        </div>
+
+        <input type="hidden" name="_subject" value="New cosay feedback" />
+
+        <div class="submit-wrap">
+          <button type="submit">Send feedback</button>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="thanks">Thanks for being part of the beginning. ♡</div>
+    <div>
+      Follow along at
+      <a href="https://www.instagram.com/wearcosay/" target="_blank" rel="noopener noreferrer">@wearcosay</a>
+    </div>
+  </section>
+
+  <footer>© 2026 cosay</footer>
+
+</body>
+</html>
